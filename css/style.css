@@ -120,13 +120,10 @@ div.navigation {
 
 /* change colors */
 
-.btn-transparent,
-.form-control:focus,
 ::selection, 
 a.text-dark:hover, 
 .text-primary, 
 .instagram-post ul a:hover,
-.tag-list li a:hover,
 a:hover {
   color: --morja-orange !important;
 }
