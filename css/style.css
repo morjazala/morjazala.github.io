@@ -152,7 +152,6 @@ div.navigation {
 ::selection, 
 a.text-dark:hover, 
 .text-primary, 
-.instagram-post ul a:hover,
 a:hover {
   color: --morja-orange !important;
 }
