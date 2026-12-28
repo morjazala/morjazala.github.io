@@ -69,15 +69,44 @@ div.navigation {
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
     background-color: white;
 }
-.--not-top .nav-link {
+.--not-top .nav-link,
+.--not-top .nav-separator {
 	color: black !important;
 }
 
-.nav-link {
+#header.navbar-scroll-hidden:not(:has(:focus-visible, .navbar-collapse.show, .navbar-collapse.collapsing)) {
+	transform: translateY(-100%);
+	box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	#header.navbar-scroll-animated {
+		transition: transform 180ms ease-out;
+	}
+
+	#header.navbar-scroll-animated.navbar-scroll-hidden {
+		transition: transform 220ms ease-in-out;
+	}
+}
+
+.nav-link,
+.nav-separator {
 	color: white !important;
 }
 .nav-link:hover {
 	color: rgba(var(--morja-orange-dark-rgb)) !important;
+}
+
+@media (min-width: 768px) {
+	#header .navbar-nav .nav-link {
+		white-space: nowrap;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+	#header .navbar-nav .nav-link {
+		padding-inline: 6px;
+	}
 }
 
 @media (max-width: 767.98px) {
