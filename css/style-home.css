@@ -41,7 +41,7 @@
     width: 100%;
   }
   .about-tile {
-    max-width: 150px;
+    max-height: 60px;
   }
 
   /* Medium Screens and Smaller (Tablets/Phones < 992px) */
@@ -54,10 +54,6 @@
     }
     .about-padding-top {
       padding-top: 100px;
-    }
-    .about-tile {
-      max-width: 200px;
-      margin-right: 100px;
     }
   }
 
@@ -150,3 +146,12 @@
 .dropdown-sublink:hover {
   text-decoration: underline !important;
 }
+
+/* Button between projects and blog */
+div.raztrgenina-ozka {
+	background-size: auto 100%;
+  background-repeat: repeat-x;
+	background-image: url("../images/raztrganina-shop.webp");
+	background-position: calc(50% + 600px) center;
+  min-height: 280px;
+} 

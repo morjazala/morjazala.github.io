@@ -37,7 +37,7 @@ html {
 }
 
 .home-page .section {
-	padding-top: 80px !important;
+	padding-top: 50px !important;
 }
 
 .log-img {
@@ -326,27 +326,12 @@ a.custom-card:hover img,
 a.custom-card:hover {
 	color: inherit !important;
 }
+a.custom-card {
+  text-decoration: none !important;
+}
 
 .ow-hidden {
 	overflow: hidden;
-}
-
-div.raztrgenina-ozka {
-	background-size: auto 100%;
-	background-image: url("../images/ozka-raztganina.jpg");
-	background-position: center center;
-}
-@media (min-width: 767.98px) {
-	.verse1 {
-		margin-top: 100px !important; 
-		margin-bottom: 120px !important;
-	}
-}
-@media (max-width: 767.98px) {
-	.verse1 {
-		margin-top: 100px !important; 
-		margin-bottom: 90px !important;
-	}
 }
 
 .text-over-image {
