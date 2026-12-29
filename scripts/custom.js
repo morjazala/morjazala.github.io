@@ -4,14 +4,22 @@
   if (!header || !hero) return;
 
   const menu = header.querySelector('.navbar-collapse');
+  if (!menu) return;
+
   const logos = header.querySelectorAll('.logo');
+  const desktopNav = window.matchMedia('(min-width: 768px)');
   const scrollThreshold = 8;
+  const menuDismissThreshold = 48;
   let isFixed = false;
   let scrollReference = 0;
+  let menuScrollStart = null;
 
-  function updateNavigation() {
+  function getPageScrollY() {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollY = Math.max(0, Math.min(window.scrollY, maxScroll));
+    return Math.max(0, Math.min(window.scrollY, maxScroll));
+  }
+
+  function updateNavigation(scrollY) {
     const shouldFix = hero.getBoundingClientRect().bottom <= 0;
 
     if (shouldFix !== isFixed) {
@@ -33,13 +41,49 @@
     }
   }
 
-  menu.addEventListener('click', event => {
-    if (menu.classList.contains('show') && event.target.closest('a[href]')) {
-      window.bootstrap.Collapse.getInstance(menu)?.hide();
+  function closeMobileMenu() {
+    if (desktopNav.matches || menuScrollStart === null) return;
+
+    if (menu.classList.contains('show')) {
+      window.bootstrap?.Collapse.getInstance(menu)?.hide();
+    } else {
+      // Bootstrap ignores hide() while the opening transition is running.
+      menu.addEventListener('shown.bs.collapse', closeMobileMenu, { once: true });
+    }
+  }
+
+  function handleScroll() {
+    const scrollY = getPageScrollY();
+    updateNavigation(scrollY);
+
+    if (desktopNav.matches || menuScrollStart === null) return;
+
+    menuScrollStart = Math.min(menuScrollStart, scrollY);
+    if (scrollY - menuScrollStart >= menuDismissThreshold) {
+      closeMobileMenu();
+    }
+  }
+
+  menu.addEventListener('show.bs.collapse', () => {
+    menuScrollStart = getPageScrollY();
+  });
+
+  menu.addEventListener('hide.bs.collapse', () => {
+    menuScrollStart = null;
+  });
+
+  desktopNav.addEventListener('change', () => {
+    menu.removeEventListener('shown.bs.collapse', closeMobileMenu);
+    if (menuScrollStart !== null) menuScrollStart = getPageScrollY();
+  });
+
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target) || event.target.closest('a[href]')) {
+      closeMobileMenu();
     }
   });
 
-  window.addEventListener('scroll', updateNavigation, { passive: true });
-  window.addEventListener('resize', updateNavigation);
-  updateNavigation();
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  window.addEventListener('resize', () => updateNavigation(getPageScrollY()));
+  updateNavigation(getPageScrollY());
 })();
