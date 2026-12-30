@@ -1,15 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap");
 
 :root {
-	/* hero spacing */
-  --margin-above-logo: 20vh;
-  --logo-height: 20vh;
-  --margin-before-title: 10vh;
-  --title-height: 15vh;
-  --margin-before-arrow: 5vh;
-  --arrow-height: 20vh;
-  --morja-orange: rgb(246, 152, 15);
-  --morja-orange-rgb: 246, 152, 15;
   --morja-orange-dark: rgb(205, 103, 55);
   --morja-orange-dark-rgb: 205, 103, 55;
   --morja-travnata-green: #747138;
@@ -40,28 +31,9 @@ html {
 	padding-top: 50px !important;
 }
 
-.log-img {
-	margin-top: var(--margin-above-logo);
-	max-height: var(--logo-height);
-}
-
 .contact-icon {
 	font-size: 25px;
 	margin: 0 5px 0 5px;
-}
-
-/* to shift content because of navbar */
-
-div.navigation {
-  z-index: 99;
-}
-
-.top-menu {
-	color: white !important;
-}
-
-.top-menu-item {
-	color: white !important;
 }
 
 .--not-top {
@@ -109,33 +81,6 @@ div.navigation {
 	}
 }
 
-@media (max-width: 767.98px) {
-	.about-image {
-		margin-bottom: 70px;
-	}
-	.about-page-section {
-		padding-bottom: 190px !important; 
-		padding-top: 140px !important;
-	}
-}
-@media (min-width: 767.90px) {
-	.about-page-section {
-		padding-bottom: 130px !important; 
-		padding-top: 110px !important;
-	}
-}
-.img-about {
-	max-width: 100%;
-}
-@media (min-width: 768px) {
-	.img-about {
-		width: 50%;
-	}
-}
-.about-content>p {
-	color: black;
-}
-
 @media (max-width: 768px) {
 	ul {
 		/* ul have no padding when very narrow screen */
@@ -149,28 +94,12 @@ div.navigation {
 
 /* change colors */
 
-::selection, 
-a.text-dark:hover, 
-.text-primary, 
-a:hover {
-  color: --morja-orange !important;
-}
-
-article a {
-	color: --morja-orange !important;
-}
 a {
 	color: #585757 !important;
-}
-.orange {
-	color: --morja-orange !important;
 }
 
 ::selection {
 	color: white !important;
-}
-.opacity-hover:hover {
-	opacity: 0.7;
 }
 
 .btn {
@@ -179,12 +108,6 @@ a {
 .btn:hover {
 	border: 0 !important;
 	transform: scale(1.05);
-}
-.btn-primary {
-	background: var(--morja-orange-dark) !important;
-}
-.btn-primary.active, .btn-secondprimaryary:active, .btn-primary:focus {
-	box-shadow: 0 0 0 .25rem rgba(var(--morja-orange-dark-rgb), 0.5) !important;
 }
 .btn-secondary {
 	background: var(--morja-travnata-green) !important;
@@ -200,11 +123,11 @@ a {
 }
 
 /* change fonts */
-p, .paragraph, h1, h2, h3, h4, h5, h6, .btn, body {
+p, h1, h2, h3, h4, h5, h6, .btn, body {
 	font-family: "Raleway", sans-serif !important;
 }
 
-p, .paragraph, li {
+p, li {
 	font-size: 20px;
 }
 
@@ -212,11 +135,6 @@ h1, h2, h3, h4, h5, h6 {
 	font-weight: 500;
 	text-align: center;
 	margin-top: 15px !important;
-}
-
-.item-title {
-	font-size: 20px !important;
-	margin-top: 0px !important;
 }
 
 h1 {
@@ -242,10 +160,6 @@ h5 {
 h6 {
 	font-size: 20px !important;
 }
-.bold {
-	font-weight: bold;
-}
-
 /* for persons contributing in the making in post */
 .persons {
 	margin-top: 0px !important;
@@ -263,38 +177,10 @@ h6 {
   }
 }
 
-.subtitle-box {
-	margin-top: 40px;
-	background-color: #f6980f;
-	border-radius: 25px;
-	padding: 5px 20px 5px 20px;
-	font-size: 20px;
-	color: white;
-	font-weight: 300;
-	display: inline-block;
-	text-align:center
-}
-
-.hero-title {
-	margin-top: var(--margin-before-title);
-	max-width: 100%;
-	max-height: var(--title-height);
-}
-
-.hero-arow {
-	margin-top: var(--margin-before-arrow);
-	max-width: 100%;
-	max-height: var(--arrow-height);
-}
-
 .content>div {
 	margin-bottom: 0 !important;
 }
 
-.card-img-top {
-    width: 100%;
-    object-fit: cover;
-}
 .index-titles {
 	color: inherit;
 }
@@ -345,16 +231,6 @@ a.page-link {
 	font-family: "Raleway", sans-serif !important;
 }
 
-.rounded-text-box {
-    font-size: 30px; 
-    font-weight: 700;
-    color: white !important; 
-    background-color: rgba(var(--morja-orange-dark-rgb), 0.7); 
-
-    display: inline;           /* Background only exists where text exists */
-    padding: 0.2em 0.5em;      /* Use 'em' so it scales with your 30px font */
-    border-radius: 999px;      /* High number ensures a perfect pill shape */
-}
 .light-rounded-text-box {
     font-size: 30px; 
     font-weight: 700;
@@ -392,10 +268,6 @@ a.page-link {
     /* Background is now set via inline style */
 	font-size: 30px;
     font-weight: bold;
-}
-
-.image-overlay:hover {
-    background: rgba(0, 0, 0, 0.8); /* Darker on hover */
 }
 
 /* This makes the link cover the entire parent container */
@@ -472,7 +344,6 @@ a.page-link {
   height: 45px;
   
   /* Text styling */
-  font-size: 16px;
   color: white !important;
   text-align: center;
   font-weight: bold;
@@ -489,7 +360,6 @@ a.page-link {
   height: 45px; 
   color: white; 
   font-size: 20px; 
-  font-weight: 20px;
   font-weight: bold;
 }
 .option-btn {

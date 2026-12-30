@@ -1,35 +1,3 @@
-/* offer.html */
-
-.cikcak {
-    background-image: url('/images/cikcak.webp'); 
-    background-size: cover;
-    background-repeat: no-repeat;  /* Prevents tiling inside the box */
-    background-position: center;   /* Keeps the text in the middle of the tape */
-}
-
-.custom-pill {
-    padding: 10px 30px;
-    font-weight: 800; /* Extra bold */
-    color: white !important;
-    text-transform: lowercase; /* Matches your screenshot style */
-    border: none;
-    transition: transform 0.2s ease;
-}
-
-.custom-pill:hover {
-    transform: scale(1.05); /* Slight pop on hover */
-    color: white;
-}
-
-/* Specific Colors from your image */
-.btn-lavender {
-    background-color: #b19cd9; /* Adjust to match your exact purple */
-}
-
-.btn-olive {
-    background-color: #6b7036; /* Adjust to match your exact green */
-}
-
 /* About */
   /* Default Desktop Style (Large screens) */
   .about-background {
@@ -154,4 +122,4 @@ div.raztrgenina-ozka {
 	background-image: url("../images/raztrganina-shop.webp");
 	background-position: calc(50% + 600px) center;
   min-height: 280px;
-} 
+}
